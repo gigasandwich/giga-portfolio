@@ -13,8 +13,10 @@
 # testing
 /coverage
 
-# next.js
-/.next/
+# analog / nitro
+/.nitro/
+/.analog/
+/dist/
 /out/
 
 # production
@@ -38,7 +40,6 @@ yarn-error.log*
 
 # typescript
 *.tsbuildinfo
-next-env.d.ts
 
 # Own
 .github
