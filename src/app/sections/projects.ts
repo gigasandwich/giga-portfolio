@@ -1,0 +1,297 @@
+import { Component, computed, inject, signal, WritableSignal } from '@angular/core';
+import { BackgroundlessButton } from '../components/backgroundless-button';
+import { CardContainer } from '../components/card-container';
+import { CardlikeButton } from '../components/cardlike-button';
+import { CloseButton } from '../components/close-button';
+import { Title } from '../components/title';
+import projectsData, { ProjectType } from '../data/projects/projects';
+import { Viewport } from '../services/viewport';
+
+@Component({
+  selector: 'app-projects',
+  imports: [Title, BackgroundlessButton, CardContainer, CardlikeButton, CloseButton],
+  host: { class: 'block', '(window:keydown.escape)': 'selected.set(null)' },
+  template: `
+    @if (filtered().length === 0) {
+      <section>
+        <app-title>Projects</app-title>
+        <p class="text-white/70">No projects match the selected filters.</p>
+        <div class="mt-4">
+          <app-cardlike-button content="Reset filters" color="bg-white/6 text-white" (click)="resetFilters()" />
+        </div>
+      </section>
+    } @else {
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-8 items-start p-4">
+        <aside class="col-span-1 flex flex-col gap-6">
+          <div>
+            <h3 class="text-white mb-2">Languages</h3>
+            <!-- This layout will visually break later, God help me -->
+            <div class="flex flex-wrap gap-2 max-w-full py-2">
+              @for (lang of languages; track lang) {
+                <div class="relative">
+                  <app-backgroundless-button
+                    [content]="lang"
+                    [active]="languageFilter().includes(lang)"
+                    (click)="toggle(languageFilter, lang)"
+                  />
+                  <span [class]="badgeClass">{{ languageCount(lang) }}</span>
+                </div>
+              }
+            </div>
+          </div>
+
+          <div>
+            <h3 class="text-white mb-2">Themes</h3>
+            <div class="flex flex-wrap gap-2 max-w-full py-2">
+              @for (t of themes; track t) {
+                <div class="relative">
+                  <app-backgroundless-button
+                    [content]="t"
+                    [active]="themeFilter().includes(t)"
+                    (click)="toggle(themeFilter, t)"
+                  />
+                  <span [class]="badgeClass">{{ themeCount(t) }}</span>
+                </div>
+              }
+            </div>
+          </div>
+
+          <div class="mt-4">
+            <app-cardlike-button content="Reset filters" color="bg-white/6 text-white" (click)="resetFilters()" />
+          </div>
+        </aside>
+
+        <div class="col-span-1 lg:col-span-2">
+          <app-card-container
+            [contentKey]="languageFilter().join(',') + '-' + themeFilter().join(',') + '-' + pageIndex()"
+            (prev)="prev()"
+            (next)="next()"
+            cardClass="min-h-[600px] max-h-[600px] lg:min-h-[850px] lg:max-h-[850px]"
+          >
+            <div class="max-w-4xl mx-auto w-full">
+              <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-2 gap-4">
+                @for (proj of currentPage(); track proj.title) {
+                  <article
+                    (click)="selected.set(proj)"
+                    class="giga-sub-card cursor-pointer p-4 h-full flex flex-col"
+                  >
+                    <header class="flex items-start gap-3">
+                      <div class="p-3 bg-primary/10 rounded-lg text-primary flex-none shrink-0">
+                        <i class="fa-solid fa-folder-open"></i>
+                      </div>
+                      <div class="flex-1 min-w-0">
+                        <h3 class="font-semibold text-white truncate text-lg">{{ proj.title }}</h3>
+                        @if (proj.date) {
+                          <time class="block text-xs text-white/60 mt-1" [attr.datetime]="proj.date.toISOString()">
+                            {{ formatDate(proj.date) }}
+                          </time>
+                        }
+                      </div>
+                    </header>
+
+                    <div class="mt-3 text-sm text-white/80 line-clamp-3 flex-1">{{ proj.description }}</div>
+
+                    <div class="mt-4 flex items-center justify-between gap-3">
+                      <div class="flex items-center gap-2 max-w-[65%] overflow-x-auto whitespace-nowrap mid-scrollbar">
+                        @for (language of proj.languages; track language) {
+                          <app-backgroundless-button
+                            size="sm"
+                            [content]="language"
+                            [active]="languageFilter().includes(language)"
+                            (click)="$event.stopPropagation(); toggle(languageFilter, language)"
+                          />
+                        }
+                        @for (theme of proj.themes; track theme) {
+                          <app-backgroundless-button
+                            size="sm"
+                            [content]="theme"
+                            [active]="themeFilter().includes(theme)"
+                            (click)="$event.stopPropagation(); toggle(themeFilter, theme)"
+                          />
+                        }
+                      </div>
+
+                      <div class="flex items-center gap-2">
+                        @if (proj.demo) {
+                          <a
+                            (click)="$event.stopPropagation()"
+                            [href]="proj.demo"
+                            target="_blank"
+                            rel="noreferrer"
+                            class="px-3 py-1.5 rounded-md bg-primary text-black text-sm font-medium"
+                            >Demo</a
+                          >
+                        }
+                        @if (proj.repo) {
+                          <a
+                            (click)="$event.stopPropagation()"
+                            [href]="proj.repo"
+                            target="_blank"
+                            rel="noreferrer"
+                            class="px-3 py-1.5 rounded-md border border-white/10 text-white/90 text-sm"
+                            >Repo</a
+                          >
+                        }
+                      </div>
+                    </div>
+                  </article>
+                }
+              </div>
+
+              <div class="absolute right-8 bottom-8">
+                <div class="flex items-center gap-2">
+                  @for (_ of pages(); track $index) {
+                    <button
+                      type="button"
+                      (click)="pageIndex.set($index)"
+                      [attr.aria-label]="'Go to page ' + ($index + 1)"
+                      [class]="
+                        'w-2 h-2 rounded-full transition-all ' +
+                        ($index === pageIndex() ? 'bg-white' : 'bg-white/20 hover:bg-white/40')
+                      "
+                    ></button>
+                  }
+                </div>
+              </div>
+            </div>
+          </app-card-container>
+
+          <!-- Rendered at the root of the column so it appears above everything xD -->
+          @if (selected(); as project) {
+            <div class="fixed inset-0 z-50 flex items-center justify-center">
+              <div class="absolute inset-0 bg-black/60" (click)="selected.set(null)"></div>
+              <div class="relative z-10 w-[90%] max-w-3xl">
+                <app-card-container
+                  [contentKey]="project.title + (project.date?.toISOString() ?? '')"
+                  (prev)="selectAdjacent('prev')"
+                  (next)="selectAdjacent('next')"
+                  cardClass="!p-6"
+                >
+                  <div class="w-full bg-neutral-900 rounded-lg p-6 min-h-[600px] max-h-[600px] overflow-y-auto">
+                    <div class="flex items-start justify-between gap-4">
+                      <h1 class="font-semibold text-white">{{ project.title }}</h1>
+                    </div>
+                    @if (project.date) {
+                      <p class="text-sm text-white/60 mt-1">{{ formatDate(project.date) }}</p>
+                    }
+                    <p class="mt-4 text-sm text-white/80">{{ project.description }}</p>
+
+                    <div class="mt-4 flex flex-wrap gap-2">
+                      @for (l of project.languages; track l) {
+                        <app-backgroundless-button size="sm" [content]="l" (click)="$event.stopPropagation()" />
+                      }
+                      @for (t of project.themes; track t) {
+                        <app-backgroundless-button size="sm" [content]="t" (click)="$event.stopPropagation()" />
+                      }
+                    </div>
+
+                    <div class="mt-6 flex gap-3">
+                      @if (project.demo) {
+                        <a [href]="project.demo" target="_blank" rel="noreferrer" class="px-4 py-2 rounded-md bg-primary text-black">Demo</a>
+                      }
+                      @if (project.repo) {
+                        <a [href]="project.repo" target="_blank" rel="noreferrer" class="px-4 py-2 rounded-md border border-white/10 text-white">Repo</a>
+                      }
+                    </div>
+                  </div>
+                </app-card-container>
+                <app-close-button (closed)="selected.set(null)" />
+              </div>
+            </div>
+          }
+        </div>
+      </div>
+    }
+  `,
+})
+export class Projects {
+  private readonly width = inject(Viewport).width;
+
+  protected readonly data: ProjectType[] = projectsData;
+  protected readonly badgeClass =
+    'absolute -top-2 -right-2 z-10 h-6 min-w-6 flex items-center justify-center text-[11px] px-0.5 py-0.5 rounded-full bg-white/90 text-black font-bold';
+
+  protected readonly languages = [...new Set(this.data.flatMap((p) => p.languages))];
+  protected readonly themes = [...new Set(this.data.flatMap((p) => p.themes))];
+
+  protected readonly languageFilter = signal<string[]>([]);
+  protected readonly themeFilter = signal<string[]>([]);
+  protected readonly pageIndex = signal(0);
+  protected readonly selected = signal<ProjectType | null>(null);
+
+  // At least 2 on small screens (width is 0 until the browser reports it)
+  private readonly itemsPerPage = computed(() => {
+    const w = this.width();
+    if (w >= 1200) return 6;
+    if (w >= 900) return 4;
+    if (w >= 640) return 3;
+    return 2;
+  });
+
+  protected readonly filtered = computed(() =>
+    this.data.filter((p) => {
+      const langs = this.languageFilter();
+      const themes = this.themeFilter();
+      // A project matches if it has at least one selected language and one selected theme (when set)
+      if (langs.length > 0 && !langs.some((l) => p.languages.includes(l))) return false;
+      if (themes.length > 0 && !themes.some((t) => p.themes.includes(t))) return false;
+      return true;
+    }),
+  );
+
+  protected readonly pages = computed(() => {
+    const list = this.filtered();
+    const size = this.itemsPerPage();
+    const pages: ProjectType[][] = [];
+    for (let i = 0; i < list.length; i += size) pages.push(list.slice(i, i + size));
+    return pages;
+  });
+
+  protected readonly currentPage = computed(() => {
+    const pages = this.pages();
+    return pages[this.pageIndex() % Math.max(pages.length, 1)] ?? [];
+  });
+
+  protected languageCount(lang: string) {
+    return this.data.filter((p) => p.languages.includes(lang)).length;
+  }
+
+  protected themeCount(theme: string) {
+    return this.data.filter((p) => p.themes.includes(theme)).length;
+  }
+
+  protected toggle(filter: WritableSignal<string[]>, value: string) {
+    filter.update((s) => (s.includes(value) ? s.filter((x) => x !== value) : [...s, value]));
+    this.pageIndex.set(0);
+  }
+
+  protected resetFilters() {
+    this.languageFilter.set([]);
+    this.themeFilter.set([]);
+    this.pageIndex.set(0);
+  }
+
+  protected prev() {
+    const n = Math.max(this.pages().length, 1);
+    this.pageIndex.update((s) => (s - 1 + n) % n);
+  }
+
+  protected next() {
+    const n = Math.max(this.pages().length, 1);
+    this.pageIndex.update((s) => (s + 1) % n);
+  }
+
+  protected selectAdjacent(dir: 'prev' | 'next') {
+    const current = this.selected();
+    if (!current) return;
+    const list = this.filtered();
+    const idx = list.findIndex((p) => p.title === current.title && p.date?.toISOString() === current.date?.toISOString());
+    if (idx === -1) return;
+    const nextIdx = dir === 'next' ? (idx + 1) % list.length : (idx - 1 + list.length) % list.length;
+    this.selected.set(list[nextIdx]);
+  }
+
+  protected formatDate(date: Date): string {
+    return date.toLocaleDateString('en-US', { year: 'numeric', month: 'short' });
+  }
+}
