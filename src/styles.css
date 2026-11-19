@@ -15,6 +15,10 @@
   --foreground: #EDEDED;
 }
 
+html, body {
+  height: 100%;
+}
+
 body {
   background: var(--background);
   color: var(--foreground);
@@ -38,6 +42,26 @@ button {
   50% { transform: translateY(-15px); }
   100% { transform: translateY(0px); }
 }
+
+/* Replaces framer-motion enter transitions */
+@keyframes card-in {
+  from { opacity: 0; transform: translateX(20px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes modal-in {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.animate-card-in { animation: card-in 0.3s ease-out; }
+.animate-fade-in { animation: fade-in 0.25s ease-out; }
+.animate-modal-in { animation: modal-in 0.25s ease-out; }
 
 .animate-float {
   animation: float 6s ease-in-out infinite;
