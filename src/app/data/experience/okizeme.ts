@@ -46,6 +46,7 @@ export class OkizemeDescription {
 
 const Okizeme: ExperienceType = {
   title: 'Contributor',
+  category: 'experience',
   meta: 'okizeme.gg',
   default: true,
   start: new Date(2026, 3, 28),

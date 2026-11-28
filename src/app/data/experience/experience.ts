@@ -21,6 +21,7 @@ export class AvailableNowDescription {}
 const experienceData: ExperienceType[] = [];
 experienceData.push({
   title: 'Available Now',
+  category: 'experience',
   meta: null,
   start: new Date(),
   end: null,
@@ -36,7 +37,5 @@ experienceData.push(HIUStaff);
 // Newest first
 experienceData.sort((a, b) => b.start.getTime() - a.start.getTime());
 
-const defaultIdx = experienceData.findIndex((e) => e.default);
-export const defaultExperienceIndex = defaultIdx === -1 ? 1 : defaultIdx;
 
 export default experienceData;

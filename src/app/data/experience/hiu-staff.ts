@@ -57,6 +57,7 @@ export class HiuStaffDescription {
 
 const HIUStaff: ExperienceType = {
   title: 'HIU staff',
+  category: 'community',
   meta: 'Techzara',
   start: new Date(2026, 4, 9),
   end: new Date(2026, 4, 10),

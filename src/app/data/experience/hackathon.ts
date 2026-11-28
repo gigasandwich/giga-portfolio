@@ -76,6 +76,7 @@ export class HackathonDescription {
 
 const Hackathon: ExperienceType = {
   title: 'Hackathon: Ethical & Sustainable Fashion Program',
+  category: 'experience',
   meta: 'IFM / Passion for Humanity',
   start: new Date(2025, 7, 1),
   end: new Date(2025, 10, 1),

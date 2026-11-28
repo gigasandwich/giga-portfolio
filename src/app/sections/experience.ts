@@ -4,7 +4,20 @@ import { BorderedIcon } from '../components/bordered-icon';
 import { CardContainer } from '../components/card-container';
 import { CloseButton } from '../components/close-button';
 import { VerticalTimeline } from '../components/vertical-timeline';
-import experienceData, { defaultExperienceIndex } from '../data/experience/experience';
+import experienceData, { ExperienceType } from '../data/experience/experience';
+
+type ExperienceFilter = 'experience' | 'community' | 'all';
+
+const FILTERS: { value: ExperienceFilter; label: string }[] = [
+  { value: 'experience', label: 'Experience' },
+  { value: 'community', label: 'Community volunteering' },
+  { value: 'all', label: 'All' },
+];
+
+function defaultIndex(items: ExperienceType[]): number {
+  const idx = items.findIndex((e, i) => i > 0 && e.default);
+  return idx === -1 ? Math.min(1, items.length - 1) : idx;
+}
 
 @Component({
   selector: 'app-experience',
@@ -12,12 +25,30 @@ import experienceData, { defaultExperienceIndex } from '../data/experience/exper
   host: { class: 'block' },
   template: `
     <div class="relative z-10 px-4 py-3 lg:py-15 lg:px-0">
+      <div class="flex flex-wrap justify-center gap-2 mb-8" role="tablist" aria-label="Filter experience">
+        @for (f of filters; track f.value) {
+          <button
+            type="button"
+            role="tab"
+            [attr.aria-selected]="filter() === f.value"
+            (click)="setFilter(f.value)"
+            [class]="
+              'px-4 py-2 rounded-full border text-sm font-medium transition-colors cursor-pointer ' +
+              (filter() === f.value
+                ? 'bg-primary border-primary text-white'
+                : 'border-white/20 text-white/60 hover:text-white hover:border-white/40')
+            "
+          >
+            {{ f.label }}
+          </button>
+        }
+      </div>
       <div class="grid grid-cols-1 lg:grid-cols-3 gap-8 items-start">
         <div class="col-span-1 flex justify-center">
           <div
             class="w-full max-w-xs sm:max-w-sm lg:max-w-[350px] max-h-[520px] sm:max-h-[620px] lg:max-h-[720px] overflow-y-auto lg:overflow-visible thin-scrollbar mx-auto"
           >
-            <app-vertical-timeline [items]="data" [selected]="index()" (selectItem)="handleSelect($event)" />
+            <app-vertical-timeline [items]="data()" [selected]="index()" (selectItem)="handleSelect($event)" />
           </div>
         </div>
 
@@ -83,22 +114,38 @@ import experienceData, { defaultExperienceIndex } from '../data/experience/exper
   `,
 })
 export class Experience {
-  protected readonly data = experienceData;
-  protected readonly index = signal(defaultExperienceIndex);
+  protected readonly filters = FILTERS;
+  protected readonly filter = signal<ExperienceFilter>('experience');
+  // Index 0 ("Available now") is always kept, the rest follows the filter
+  protected readonly data = computed(() => {
+    const [availableNow, ...rest] = experienceData;
+    const f = this.filter();
+    return [availableNow, ...rest.filter((e) => f === 'all' || e.category === f)];
+  });
+  protected readonly index = signal(defaultIndex(this.data()));
   protected readonly isModalOpen = signal(false);
-  protected readonly current = computed(() => this.data[this.index()]);
+  protected readonly current = computed(() => this.data()[this.index()] ?? this.data()[0]);
+
+  protected setFilter(f: ExperienceFilter) {
+    this.filter.set(f);
+    this.index.set(defaultIndex(this.data()));
+  }
 
   // Index 0 ("Available now") is not selectable: skip it
   protected prev() {
+    const len = this.data().length;
+    if (len < 2) return;
     this.index.update((s) => {
-      const newIndex = (s - 1 + this.data.length) % this.data.length;
-      return newIndex === 0 ? this.data.length - 1 : newIndex;
+      const newIndex = (s - 1 + len) % len;
+      return newIndex === 0 ? len - 1 : newIndex;
     });
   }
 
   protected next() {
+    const len = this.data().length;
+    if (len < 2) return;
     this.index.update((s) => {
-      const newIndex = (s + 1) % this.data.length;
+      const newIndex = (s + 1) % len;
       return newIndex === 0 ? 1 : newIndex;
     });
   }

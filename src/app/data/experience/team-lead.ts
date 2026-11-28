@@ -17,6 +17,7 @@ export class TeamLeadDescription {}
 
 const TeamLead: ExperienceType = {
   title: 'Team Lead - School Project: Beekeeping Management App',
+  category: 'experience',
   meta: 'ITU',
   start: new Date(2025, 5, 1),
   end: new Date(2025, 6, 1),
