@@ -2,14 +2,13 @@ import { Component, computed, inject, signal, WritableSignal } from '@angular/co
 import { BackgroundlessButton } from '../components/backgroundless-button';
 import { CardContainer } from '../components/card-container';
 import { CardlikeButton } from '../components/cardlike-button';
-import { CloseButton } from '../components/close-button';
 import { Title } from '../components/title';
 import projectsData, { ProjectType } from '../data/projects/projects';
 import { Viewport } from '../services/viewport';
 
 @Component({
   selector: 'app-projects',
-  imports: [Title, BackgroundlessButton, CardContainer, CardlikeButton, CloseButton],
+  imports: [Title, BackgroundlessButton, CardContainer, CardlikeButton],
   host: { class: 'block', '(window:keydown.escape)': 'selected.set(null)' },
   template: `
     @if (filtered().length === 0) {
@@ -156,46 +155,81 @@ import { Viewport } from '../services/viewport';
             </div>
           </app-card-container>
 
-          <!-- Rendered at the root of the column so it appears above everything xD -->
+          <!-- Dialog: rendered at the root of the column so it appears above everything -->
           @if (selected(); as project) {
-            <div class="fixed inset-0 z-50 flex items-center justify-center">
-              <div class="absolute inset-0 bg-black/60" (click)="selected.set(null)"></div>
-              <div class="relative z-10 w-[90%] max-w-3xl">
-                <app-card-container
-                  [contentKey]="project.title + (project.date?.toISOString() ?? '')"
-                  (prev)="selectAdjacent('prev')"
-                  (next)="selectAdjacent('next')"
-                  cardClass="!p-6"
+            <div class="fixed inset-0 z-50 flex items-center justify-center p-4">
+              <div class="absolute inset-0 bg-black/60 animate-fade-in" (click)="selected.set(null)"></div>
+              <div
+                role="dialog"
+                aria-modal="true"
+                [attr.aria-label]="project.title"
+                class="animate-modal-in relative z-10 flex max-h-[85vh] w-full max-w-xl flex-col rounded-[28px] bg-secondary p-6 shadow-[0_8px_32px_rgba(0,0,0,0.5)] md:p-8"
+              >
+                <button
+                  type="button"
+                  (click)="selected.set(null)"
+                  aria-label="Close"
+                  class="absolute right-3 top-3 flex h-10 w-10 items-center justify-center rounded-full text-ink-2 transition-colors hover:bg-white/8 hover:text-ink"
                 >
-                  <div class="w-full bg-neutral-900 rounded-lg p-6 min-h-[600px] max-h-[600px] overflow-y-auto">
-                    <div class="flex items-start justify-between gap-4">
-                      <h1 class="font-semibold text-white">{{ project.title }}</h1>
-                    </div>
-                    @if (project.date) {
-                      <p class="text-sm text-white/60 mt-1">{{ formatDate(project.date) }}</p>
+                  <i class="fas fa-times"></i>
+                </button>
+
+                <div class="overflow-y-auto pr-1">
+                  <h2 class="pr-10 !text-2xl md:!text-[1.75rem] !font-normal !leading-tight text-ink">{{ project.title }}</h2>
+                  @if (project.date) {
+                    <p class="mt-1 text-sm text-ink-3">{{ formatDate(project.date) }}</p>
+                  }
+                  <p class="mt-5 text-ink-2">{{ project.description }}</p>
+
+                  <div class="mt-5 flex flex-wrap gap-2">
+                    @for (l of project.languages; track l) {
+                      <span class="rounded-lg border border-line px-3 py-1 text-sm text-ink-2">{{ l }}</span>
                     }
-                    <p class="mt-4 text-sm text-white/80">{{ project.description }}</p>
-
-                    <div class="mt-4 flex flex-wrap gap-2">
-                      @for (l of project.languages; track l) {
-                        <app-backgroundless-button size="sm" [content]="l" (click)="$event.stopPropagation()" />
-                      }
-                      @for (t of project.themes; track t) {
-                        <app-backgroundless-button size="sm" [content]="t" (click)="$event.stopPropagation()" />
-                      }
-                    </div>
-
-                    <div class="mt-6 flex gap-3">
-                      @if (project.demo) {
-                        <a [href]="project.demo" target="_blank" rel="noreferrer" class="px-4 py-2 rounded-md bg-primary text-black">Demo</a>
-                      }
-                      @if (project.repo) {
-                        <a [href]="project.repo" target="_blank" rel="noreferrer" class="px-4 py-2 rounded-md border border-white/10 text-white">Repo</a>
-                      }
-                    </div>
+                    @for (t of project.themes; track t) {
+                      <span class="rounded-lg border border-line px-3 py-1 text-sm text-ink-2">{{ t }}</span>
+                    }
                   </div>
-                </app-card-container>
-                <app-close-button (closed)="selected.set(null)" />
+                </div>
+
+                <div class="mt-8 flex items-center gap-2">
+                  <button
+                    type="button"
+                    (click)="selectAdjacent('prev')"
+                    aria-label="Previous project"
+                    class="flex h-10 w-10 items-center justify-center rounded-full text-ink-2 transition-colors hover:bg-white/8 hover:text-ink"
+                  >
+                    <i class="fa-solid fa-chevron-left"></i>
+                  </button>
+                  <button
+                    type="button"
+                    (click)="selectAdjacent('next')"
+                    aria-label="Next project"
+                    class="flex h-10 w-10 items-center justify-center rounded-full text-ink-2 transition-colors hover:bg-white/8 hover:text-ink"
+                  >
+                    <i class="fa-solid fa-chevron-right"></i>
+                  </button>
+
+                  <div class="ml-auto flex items-center gap-2">
+                    @if (project.repo) {
+                      <a
+                        [href]="project.repo"
+                        target="_blank"
+                        rel="noreferrer"
+                        class="rounded-full px-5 py-2.5 text-sm font-medium text-primary no-underline transition-colors hover:bg-primary/10"
+                        >Repo</a
+                      >
+                    }
+                    @if (project.demo) {
+                      <a
+                        [href]="project.demo"
+                        target="_blank"
+                        rel="noreferrer"
+                        class="rounded-full bg-primary px-5 py-2.5 text-sm font-medium text-[#04120c] no-underline transition-shadow hover:bg-primary hover:shadow-md"
+                        >Demo</a
+                      >
+                    }
+                  </div>
+                </div>
               </div>
             </div>
           }
