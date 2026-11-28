@@ -163,7 +163,7 @@ import { Viewport } from '../services/viewport';
                 role="dialog"
                 aria-modal="true"
                 [attr.aria-label]="project.title"
-                class="animate-modal-in relative z-10 flex max-h-[85vh] w-full max-w-xl flex-col rounded-[28px] bg-secondary p-6 shadow-[0_8px_32px_rgba(0,0,0,0.5)] md:p-8"
+                class="animate-modal-in relative z-10 flex h-[34rem] max-h-[90vh] w-[36rem] max-w-full flex-col rounded-[28px] bg-secondary p-6 shadow-[0_8px_32px_rgba(0,0,0,0.5)] md:p-8"
               >
                 <button
                   type="button"
@@ -174,7 +174,7 @@ import { Viewport } from '../services/viewport';
                   <i class="fas fa-times"></i>
                 </button>
 
-                <div class="overflow-y-auto pr-1">
+                <div class="min-h-0 flex-1 overflow-y-auto pr-1">
                   <h2 class="pr-10 !text-2xl md:!text-[1.75rem] !font-normal !leading-tight text-ink">{{ project.title }}</h2>
                   @if (project.date) {
                     <p class="mt-1 text-sm text-ink-3">{{ formatDate(project.date) }}</p>
@@ -191,7 +191,7 @@ import { Viewport } from '../services/viewport';
                   </div>
                 </div>
 
-                <div class="mt-8 flex items-center gap-2">
+                <div class="mt-6 flex shrink-0 items-center gap-2">
                   <button
                     type="button"
                     (click)="selectAdjacent('prev')"
