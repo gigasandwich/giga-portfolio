@@ -1,18 +1,27 @@
 @import "tailwindcss";
 
 @theme {
-  --font-manrope: "Manrope", sans-serif;
-  --font-inter: "Inter", sans-serif;
+  --font-display: "Google Sans", "Product Sans", "Roboto", system-ui, sans-serif;
+  --font-sans: "Google Sans", "Product Sans", "Roboto", system-ui, sans-serif;
+  --font-mono: "Roboto Mono", ui-monospace, monospace;
+  /* legacy names used by existing components */
+  --font-manrope: var(--font-sans);
+  --font-inter: var(--font-sans);
 
-  --color-bg: #0A0A0A;
-  --color-secondary: #121212; /* Cards  */
-  --color-tertiary: #191919; /* Cards Inside cards */
-  --color-primary: #10B981; /* Accent */
+  --color-bg: #202124; /* Google dark surface */
+  --color-neutral-bg: #202124;
+  --color-secondary: #292a2d; /* raised surface */
+  --color-tertiary: #35363a;
+  --color-primary: #10B981; /* accent */
+  --color-ink: #e8eaed;
+  --color-ink-2: #bdc1c6;
+  --color-ink-3: #9aa0a6;
+  --color-line: #3c4043;
 }
 
 :root {
   --background: var(--color-bg);
-  --foreground: #EDEDED;
+  --foreground: var(--color-ink);
 }
 
 html, body {
@@ -22,7 +31,39 @@ html, body {
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: var(--font-inter);
+  font-family: var(--font-sans);
+  
+  -webkit-font-smoothing: antialiased;
+}
+
+/* paper grain */
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  pointer-events: none;
+  opacity: 0.03;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+::selection {
+  background: var(--color-primary);
+  color: #04120c;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 3px;
+}
+
+.label {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--color-ink-3);
 }
 
 button {
@@ -72,15 +113,15 @@ button {
 }
 
 ::-webkit-scrollbar-track {
-  background: #f1f1f1;
+  background: transparent;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #888;
+  background: rgb(232 234 237 / 0.2);
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #555;
+  background: rgb(232 234 237 / 0.35);
 }
 
 /* For the timeline */
@@ -109,108 +150,59 @@ button {
 */
 
 .giga-card {
-  @apply bg-secondary;
-  @apply border;
-  @apply border-white/10;
+  background: var(--color-secondary);
+  border: 1px solid var(--color-line);
 }
 
 .giga-sub-card {
-  @apply bg-tertiary;
-  @apply rounded-lg;
-  @apply border;
-  @apply border-white/6;
+  background: var(--color-tertiary);
+  border-radius: 0.375rem;
+  border: 1px solid var(--color-line);
 }
 
 .text-white {
-  color: #E8E7E8;
+  color: var(--color-ink);
 }
 
 @layer base {
-  /* Headings */
-  h1 {
-    @apply text-5xl md:text-7xl font-bold tracking-tight;
+  h1, h2, h3 {
+    font-family: var(--font-display);
+    font-weight: 500;
+    letter-spacing: -0.02em;
+    line-height: 1.05;
   }
+  h1 { @apply text-6xl md:text-8xl; }
+  h2 { @apply text-4xl md:text-6xl; }
+  h3 { @apply text-2xl md:text-3xl; }
+  h4 { @apply text-lg md:text-xl font-medium tracking-tight; }
+  h5 { @apply text-base md:text-lg font-medium; }
+  h6 { @apply text-sm md:text-base font-medium; }
 
-  h2 {
-    @apply text-3xl md:text-5xl font-semibold tracking-tight;
-  }
-
-  h3 {
-    @apply text-xl md:text-2xl font-semibold;
-  }
-
-  h4 {
-    @apply text-lg md:text-xl font-semibold;
-  }
-
-  h5 {
-    @apply text-base md:text-lg font-semibold;
-  }
-
-  h6 {
-    @apply text-sm md:text-base font-semibold;
-
-  }
-
-  /* Text */
   p {
-    @apply text-base md:text-lg leading-relaxed text-gray-300;
+    @apply text-base leading-relaxed text-ink-2;
+    text-wrap: pretty;
   }
 
-  small {
-    @apply text-sm text-gray-400;
-  }
+  small { @apply text-sm text-ink-3; }
 
   a {
-    @apply text-primary hover:text-shadow-primary transition-colors;
+    @apply text-primary underline decoration-primary/40 underline-offset-4 transition-colors hover:decoration-primary;
   }
 
-  .reset-link {
-    @apply text-white hover:text-white/90 no-underline hover:underline;
-  }
+  .reset-link { @apply text-ink no-underline hover:underline; }
 
-  strong {
-    @apply font-semibold text-white;
-  }
+  strong { @apply font-medium text-ink; }
+  em { @apply italic text-ink; }
 
-  em {
-    @apply italic text-gray-200;
-  }
+  ul { @apply list-disc pl-6 space-y-2 text-ink-2; }
+  ol { @apply list-decimal pl-6 space-y-2 text-ink-2; }
+  li { @apply leading-relaxed; }
+  .reset-list { @apply list-none p-0 m-0 space-y-0; }
 
-  ul {
-    @apply list-disc pl-6 space-y-2 text-gray-300;
-  }
+  blockquote { @apply border-l border-primary pl-4 italic text-ink-2; }
+  code { @apply bg-tertiary text-ink px-1 py-0.5 rounded-sm text-sm font-mono; }
+  pre { @apply bg-secondary text-ink p-4 rounded-sm overflow-x-auto; }
+  hr { @apply border-line my-8; }
 
-  ol {
-    @apply list-decimal pl-6 space-y-2 text-gray-300;
-  }
-
-  li {
-    @apply leading-relaxed;
-  }
-  
-  /* Reset for ul */
-  .reset-list {
-    @apply list-none p-0 m-0 space-y-0;
-  }
-
-  blockquote {
-    @apply border-l-4 border-gray-600 pl-4 italic text-gray-400;
-  }
-
-  code {
-    @apply bg-gray-800 text-gray-200 px-1 py-0.5 rounded text-sm;
-  }
-
-  pre {
-    @apply bg-gray-900 text-gray-200 p-4 rounded overflow-x-auto;
-  }
-
-  hr {
-    @apply border-gray-700 my-8;
-  }
-
-  body {
-    @apply bg-black text-white;
-  }
+  body { @apply bg-bg text-ink; }
 }
