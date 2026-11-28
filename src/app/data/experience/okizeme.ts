@@ -23,6 +23,7 @@ const founders: Person[] = [
       <div class="mt-6">
         <h3 class="text-white/90 mb-1">Impact</h3>
         <ul>
+          <li>Data cleaning with the Google Sheets API, fixing 97% of badly formatted data</li>
           <li>Improvement of the site content accuracy and relevance</li>
         </ul>
       </div>
