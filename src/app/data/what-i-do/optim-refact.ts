@@ -5,42 +5,26 @@ import { WhatIDoType } from './what-i-do.types';
   selector: 'app-optim-refact-description',
   template: `
     <div class="space-y-8">
-      <div class="flex flex-col gap-2">
-        <h3 class="text-white">Optimization &amp; Refactor</h3>
-        <p>
-          Again, applying the same patterns from the
-          <span class="text-primary font-bold underline italic">Object-Oriented Development with Database design</span>
-          section.
-        </p>
-        <p>Implementing patterns at the first try, but always leaving room for measurable improvements.</p>
-      </div>
+      <p class="text-lg md:text-xl text-ink">
+        The same patterns as in <em class="text-primary not-italic font-medium">object-oriented development</em>,
+        applied at the first try, while always leaving room for measurable improvements.
+      </p>
 
-      <div class="flex items-center gap-4 py-3 border-t border-b border-white/5 text-sm text-white italic">
-        <i class="fas fa-quote-left text-primary"></i>
-        <span>"A module should be open for extension but closed for modification"</span> -
-        <span class="font-bold">Bertrand Meyer</span>
-      </div>
+      <figure class="border-l border-primary pl-5">
+        <blockquote class="text-xl md:text-2xl font-medium !text-ink !not-italic !border-0 !p-0 leading-snug">
+          “A module should be open for extension but closed for modification.”
+        </blockquote>
+        <figcaption class="label mt-3">Bertrand Meyer</figcaption>
+      </figure>
 
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-        <div
-          class="p-6 rounded-2xl bg-gradient-to-br from-white/5 to-white/[0.02] border border-white/10 hover:border-primary/40 transition-all"
-        >
-          <div class="flex gap-2">
-            <i class="text-white fas fa-code-branch text-2xl"></i>
-            <h4 class="font-bold text-white mb-2 uppercase tracking-wide">Refactoring</h4>
-          </div>
-          <p class="text-white text-sm leading-relaxed">
-            Ameliorating existing codebases using cleaner code structure (legacy or not).
-          </p>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-x-8">
+        <div class="border-t border-line pt-4 pb-6">
+          <h4 class="mb-2 text-ink">Refactoring</h4>
+          <p class="text-sm">Improving existing codebases with a cleaner structure, legacy or not.</p>
         </div>
-        <div
-          class="p-6 rounded-2xl bg-gradient-to-br from-white/5 to-white/[0.02] border border-white/10 hover:border-primary/40 transition-all"
-        >
-          <div class="flex gap-2">
-            <i class="text-white fas fa-code-branch text-2xl"></i>
-            <h4 class="font-bold text-white mb-2 uppercase tracking-wide">Optimization</h4>
-          </div>
-          <p class="text-white text-sm leading-relaxed">Again using SOLID, while the goal is to improve scalability.</p>
+        <div class="border-t border-line pt-4 pb-6">
+          <h4 class="mb-2 text-ink">Optimization</h4>
+          <p class="text-sm">Again using SOLID, with scalability as the goal.</p>
         </div>
       </div>
     </div>
