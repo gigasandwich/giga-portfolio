@@ -21,10 +21,10 @@ export type SidebarData = {
 };
 
 const sidebarData: SidebarData = {
-  avatar: 'https://drive.google.com/uc?export=view&id=1g2JpxF-kclOrEvu4KLvlqV5pWKXt3TnJ',
+  avatar: 'https://lh3.googleusercontent.com/d/1g2JpxF-kclOrEvu4KLvlqV5pWKXt3TnJ',
   lastName: 'RABETOKOTANY',
   firstName: 'Yvan Noah',
-  role: 'Software Developer',
+  role: 'Software Engineer',
   status: 'Open for work',
   location: 'Madagascar/Antananarivo',
   about: 'A SWE student focused on gaining more experience with your proposed tech stack. Engaged in producing CLEAN and MAINTAINABLE code',
