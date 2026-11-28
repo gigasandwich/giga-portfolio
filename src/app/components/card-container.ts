@@ -4,7 +4,7 @@ import { CloseButton } from './close-button';
 import { createSwipe } from './swipe';
 
 const NAV_BUTTON =
-  'p-3 lg:p-4 rounded-2xl bg-neutral-900/90 border border-white/10 text-white hover:bg-primary hover:border-primary hover:scale-110 active:scale-95 backdrop-blur-md shadow-2xl transition-all duration-300 group/btn cursor-pointer';
+  'flex h-12 w-12 items-center justify-center rounded-full bg-secondary border border-line text-ink shadow-md hover:bg-tertiary active:scale-95 transition-all duration-200 group/btn cursor-pointer';
 
 @Component({
   selector: 'app-card-container',
@@ -68,10 +68,10 @@ const NAV_BUTTON =
       <!-- Modal for full-screen view -->
       @if (isModalOpen()) {
         <div class="fixed inset-0 z-50 flex items-center justify-center animate-fade-in">
-          <div class="absolute inset-0 bg-black/80" (click)="isModalOpen.set(false)"></div>
+          <div class="absolute inset-0 bg-black/60" (click)="isModalOpen.set(false)"></div>
           <div class="relative z-50 flex items-center justify-center p-4 animate-modal-in">
             <div class="w-full max-w-[900px] mx-auto relative">
-              <div class="giga-card w-full max-h-[85vh] h-auto overflow-auto rounded-2xl p-6 lg:p-12">
+              <div class="w-full max-h-[85vh] h-auto overflow-auto rounded-[28px] bg-secondary p-6 shadow-[0_8px_32px_rgba(0,0,0,0.5)] lg:p-10">
                 <ng-container [ngTemplateOutlet]="body" />
               </div>
 
