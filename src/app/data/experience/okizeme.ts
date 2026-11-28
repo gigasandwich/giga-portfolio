@@ -29,10 +29,9 @@ const founders: Person[] = [
             inconsistent values.
           </li>
           <li>
-            Helped keep site content accurate through the Tekken 8 <strong>Season 2 &rarr; Season 3</strong> transition
-            (Ver.3.00, March 2026: ranked reset, Heat system rework and
-            <strong class="text-primary">3</strong> new characters: Kunimitsu, Bob and Roger Jr.), by updating the
-            affected data after each patch.
+            Helped keep site content accurate through Tekken 8 <strong>Season 2 &rarr; Season 3</strong>
+            (<strong class="text-primary">3</strong> new characters, Heat rework), by updating the affected data after
+            each patch.
           </li>
         </ul>
       </div>
