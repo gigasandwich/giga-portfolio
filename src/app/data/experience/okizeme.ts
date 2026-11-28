@@ -30,7 +30,7 @@ const founders: Person[] = [
           </li>
           <li>
             Helped keep site content accurate through Tekken 8 <strong>Season 2 &rarr; Season 3</strong>
-            (<strong class="text-primary">3</strong> new characters, Heat rework), by updating the affected data after
+            (<strong class="text-primary">3</strong> new characters and lots of gameplay changes), by updating the affected data after
             each patch.
           </li>
         </ul>
