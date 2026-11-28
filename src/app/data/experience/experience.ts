@@ -1,7 +1,9 @@
 import { Component } from '@angular/core';
 import { ExperienceType } from './experience.types';
 import Hackathon from './hackathon';
+import GDGAntananarivo from './gdg-antananarivo';
 import HIUStaff from './hiu-staff';
+import Indabax from './indabax';
 import Okizeme from './okizeme';
 import TeamLead from './team-lead';
 
@@ -33,6 +35,8 @@ experienceData.push(TeamLead);
 experienceData.push(Hackathon);
 experienceData.push(Okizeme);
 experienceData.push(HIUStaff);
+experienceData.push(Indabax);
+experienceData.push(GDGAntananarivo);
 
 // Newest first
 experienceData.sort((a, b) => b.start.getTime() - a.start.getTime());
