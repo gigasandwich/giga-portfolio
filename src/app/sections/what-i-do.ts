@@ -54,7 +54,7 @@ import whatIDoData from '../data/what-i-do/what-i-do';
 })
 export class WhatIDo {
   protected readonly data = whatIDoData;
-  protected readonly open = signal<number | null>(0);
+  protected readonly open = signal<number | null>(null);
 
   protected toggle(i: number) {
     this.open.update((o) => (o === i ? null : i));
