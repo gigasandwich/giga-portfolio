@@ -8,7 +8,7 @@ import { Component, input, output } from '@angular/core';
       (click)="closed.emit()"
       [attr.aria-label]="ariaLabel()"
       [class]="
-        'absolute top-4 right-4 w-10 h-10 rounded-full bg-white/10 backdrop-blur-md flex items-center justify-center text-white/80 hover:text-white transition-colors ring-1 ring-white/10 hover:ring-white/20 z-[80] ' +
+        'absolute top-3 right-3 w-10 h-10 rounded-full flex items-center justify-center text-ink-2 hover:bg-white/8 hover:text-ink transition-colors z-[80] ' +
         className()
       "
     >
