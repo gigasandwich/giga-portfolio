@@ -6,7 +6,7 @@ import { Component, computed, input } from '@angular/core';
   template: `
     <div
       [class]="classes()"
-      [style.background-image]="'url(' + image() + ')'"
+      [style.background-image]="image().trim() ? 'url(' + image() + ')' : 'none'"
       style="background-attachment: fixed; background-size: cover; background-position: center"
     >
       <ng-content />
@@ -17,6 +17,6 @@ export class Parallax {
   readonly image = input.required<string>();
 
   protected readonly classes = computed(
-    () => 'relative overflow-visible ' + (this.image().trim() !== '' ? 'rounded-3xl border border-white/5' : ''),
+    () => 'relative overflow-visible ' + (this.image().trim() !== '' ? 'rounded-3xl border border-line' : ''),
   );
 }

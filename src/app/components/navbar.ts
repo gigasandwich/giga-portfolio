@@ -29,14 +29,14 @@ const ROOT_MARGIN = '-40% 0px -40% 0px';
           <button
             type="button"
             (click)="menuClick.emit()"
-            class="h-10 w-10 bg-bg border border-white/10 rounded-2xl text-white shadow-2xl flex-none flex items-center justify-center"
+            class="h-10 w-10 bg-bg border border-line rounded-full text-white flex-none flex items-center justify-center"
             aria-label="Toggle menu"
           >
             <i class="fa-solid fa-id-card text-lg"></i>
           </button>
         }
 
-        <nav class="flex-1 backdrop-blur-md border border-white/10 rounded-2xl p-1 shadow-2xl">
+        <nav class="flex-1 backdrop-blur-md bg-bg/70 border border-line rounded-full p-1">
           <ul class="reset-list flex items-center justify-between gap-1">
             @for (link of links; track link.href) {
               <li class="flex-1 text-center">
@@ -44,17 +44,17 @@ const ROOT_MARGIN = '-40% 0px -40% 0px';
                   [href]="link.href"
                   (click)="handleNavClick($event, link.href)"
                   [class]="
-                    'relative block py-1.5 px-3 text-sm font-bold tracking-tight rounded-xl transition-all duration-200 ' +
+                    'relative block py-1.5 px-3 text-sm tracking-tight rounded-full transition-colors duration-200 ' +
                     (activeSection() === link.href
-                      ? 'text-primary bg-primary/10 shadow-[inset_0_1px_1px_rgba(255,255,255,0.05)]'
-                      : 'text-white/60 hover:text-white hover:bg-white/5')
+                      ? 'text-primary no-underline'
+                      : 'text-ink-3 no-underline hover:text-ink')
                   "
                 >
                   {{ link.name }}
 
                   @if (activeSection() === link.href) {
                     <span
-                      class="absolute bottom-1 left-1/2 -translate-x-1/2 w-1 h-1 bg-primary rounded-full shadow-[0_0_8px_rgba(16,185,129,0.8)]"
+                      class="absolute bottom-1 left-1/2 -translate-x-1/2 w-1 h-1 bg-primary rounded-full "
                     ></span>
                   }
                 </a>

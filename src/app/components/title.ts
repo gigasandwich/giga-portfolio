@@ -4,9 +4,8 @@ import { Component } from '@angular/core';
   selector: 'app-title',
   host: { class: 'block' },
   template: `
-    <div class="mb-6">
-      <h2 class="font-bold text-white"><ng-content /></h2>
-      <div class="w-16 h-1 rounded-full bg-primary mt-2"></div>
+    <div class="mb-8 md:mb-12 border-t border-line pt-6">
+      <h2><ng-content /></h2>
     </div>
   `,
 })
