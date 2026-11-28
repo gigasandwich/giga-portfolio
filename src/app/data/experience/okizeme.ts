@@ -23,8 +23,17 @@ const founders: Person[] = [
       <div class="mt-6">
         <h3 class="text-white/90 mb-1">Impact</h3>
         <ul>
-          <li>Data cleaning with the Google Sheets API, fixing 97% of badly formatted data</li>
-          <li>Improvement of the site content accuracy and relevance</li>
+          <li>
+            Standardized <strong class="text-primary">97%</strong> of malformed source records, measured by the share of
+            entries passing format validation, by writing a Google Sheets API script that detects and normalizes
+            inconsistent values.
+          </li>
+          <li>
+            Helped keep site content accurate through the Tekken 8 <strong>Season 2 &rarr; Season 3</strong> transition
+            (Ver.3.00, March 2026: ranked reset, Heat system rework and
+            <strong class="text-primary">3</strong> new characters: Kunimitsu, Bob and Roger Jr.), by updating the
+            affected data after each patch.
+          </li>
         </ul>
       </div>
 
