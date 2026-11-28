@@ -58,7 +58,7 @@ function defaultIndex(items: ExperienceType[]): number {
             [contentKey]="'' + index()"
             (prev)="prev()"
             (next)="next()"
-            cardClass="min-h-[500px] max-h-[500px] lg:min-h-[700px] lg:max-h-[700px] !bg-[#161616]/80"
+            cardClass="min-h-[500px] max-h-[500px] lg:min-h-[700px] lg:max-h-[700px]"
           >
             <div class="flex justify-between items-start mb-8">
               <div class="px-2 md:px-8">
