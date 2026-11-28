@@ -26,7 +26,7 @@ const projects: ProjectType[] = [
   },
   {
     title: "Portfolio",
-    languages: ["TypeScript", "Next.js", "React", "Tailwind"],
+    languages: ["TypeScript", "Angular", "AnalogJS", "Tailwind"],
     themes: ["Frontend", "Portfolio"],
     description:
       "",
