@@ -38,9 +38,9 @@ const founders: Person[] = [
 
       <div class="mt-6">
         <h3 class="text-white/90 mt-4 mb-2">Meet the Founders</h3>
-        <div class="flex gap-3 overflow-x-auto pb-1 thin-scrollbar">
+        <div class="grid grid-cols-[repeat(auto-fill,minmax(220px,1fr))] gap-3">
           @for (f of founders; track f.name) {
-            <div class="min-w-[260px]">
+            <div>
               <app-person-card [person]="f" />
             </div>
           }

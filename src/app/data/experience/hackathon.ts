@@ -45,9 +45,9 @@ const teammates: Person[] = [
 
       <div class="mt-6">
         <h3 class="text-white/90 mt-4 mb-2">Team</h3>
-        <div class="flex gap-3 overflow-x-auto pb-1 thin-scrollbar">
+        <div class="grid grid-cols-[repeat(auto-fill,minmax(220px,1fr))] gap-3">
           @for (t of teammates; track t.name) {
-            <div class="min-w-[200px] sm:min-w-[220px]">
+            <div>
               <app-person-card [person]="t" />
             </div>
           }
