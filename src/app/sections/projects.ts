@@ -25,9 +25,9 @@ import { Viewport } from '../services/viewport';
           <div>
             <h3 class="text-white mb-2">Languages</h3>
             <!-- This layout will visually break later, God help me -->
-            <div class="flex flex-wrap gap-2 max-w-full py-2">
+            <div class="flex flex-nowrap gap-2 max-w-full py-2 pr-3 overflow-x-auto thin-scrollbar lg:flex-wrap lg:overflow-visible">
               @for (lang of languages; track lang) {
-                <div class="relative">
+                <div class="relative shrink-0">
                   <app-backgroundless-button
                     [content]="lang"
                     [active]="languageFilter().includes(lang)"
@@ -41,9 +41,9 @@ import { Viewport } from '../services/viewport';
 
           <div>
             <h3 class="text-white mb-2">Stack</h3>
-            <div class="flex flex-wrap gap-2 max-w-full py-2">
+            <div class="flex flex-nowrap gap-2 max-w-full py-2 pr-3 overflow-x-auto thin-scrollbar lg:flex-wrap lg:overflow-visible">
               @for (s of stack; track s) {
-                <div class="relative">
+                <div class="relative shrink-0">
                   <app-backgroundless-button
                     [content]="s"
                     [active]="stackFilter().includes(s)"
@@ -57,9 +57,9 @@ import { Viewport } from '../services/viewport';
 
           <div>
             <h3 class="text-white mb-2">Themes</h3>
-            <div class="flex flex-wrap gap-2 max-w-full py-2">
+            <div class="flex flex-nowrap gap-2 max-w-full py-2 pr-3 overflow-x-auto thin-scrollbar lg:flex-wrap lg:overflow-visible">
               @for (t of themes; track t) {
-                <div class="relative">
+                <div class="relative shrink-0">
                   <app-backgroundless-button
                     [content]="t"
                     [active]="themeFilter().includes(t)"
@@ -81,9 +81,9 @@ import { Viewport } from '../services/viewport';
             [contentKey]="languageFilter().join(',') + '-' + stackFilter().join(',') + '-' + themeFilter().join(',') + '-' + pageIndex()"
             (prev)="prev()"
             (next)="next()"
-            cardClass="min-h-[600px] max-h-[600px] lg:min-h-[850px] lg:max-h-[850px]"
+            cardClass="min-h-[700px] max-h-[700px] lg:min-h-[850px] lg:max-h-[850px]"
           >
-            <div class="max-w-4xl mx-auto w-full">
+            <div class="max-w-4xl mx-auto w-full pb-12">
               <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-2 gap-4">
                 @for (proj of currentPage(); track proj.title) {
                   <article
@@ -106,14 +106,23 @@ import { Viewport } from '../services/viewport';
 
                     <div class="mt-3 text-sm text-white/80 line-clamp-3 flex-1">{{ proj.description }}</div>
 
-                    <div class="mt-4 flex items-center justify-between gap-3">
-                      <div class="flex items-center gap-2 max-w-[65%] overflow-x-auto whitespace-nowrap mid-scrollbar">
+                    <div class="mt-4 flex flex-col gap-3">
+                      <!-- Wraps over rows; scrolls vertically past ~2 rows -->
+                      <div class="flex flex-wrap items-center gap-2 max-h-[4.75rem] overflow-y-auto pr-1 mid-scrollbar">
                         @for (language of proj.languages; track language) {
                           <app-backgroundless-button
                             size="sm"
                             [content]="language"
                             [active]="languageFilter().includes(language)"
                             (click)="$event.stopPropagation(); toggle(languageFilter, language)"
+                          />
+                        }
+                        @for (s of proj.stack; track s) {
+                          <app-backgroundless-button
+                            size="sm"
+                            [content]="s"
+                            [active]="stackFilter().includes(s)"
+                            (click)="$event.stopPropagation(); toggle(stackFilter, s)"
                           />
                         }
                         @for (theme of proj.themes; track theme) {
@@ -126,7 +135,7 @@ import { Viewport } from '../services/viewport';
                         }
                       </div>
 
-                      <div class="flex items-center gap-2">
+                      <div class="flex items-center justify-end gap-2">
                         @if (proj.experience) {
                           <a
                             (click)="$event.stopPropagation()"
