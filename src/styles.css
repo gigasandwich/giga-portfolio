@@ -149,15 +149,37 @@ button {
   own
 */
 
+/* Material 3 style: tonal surface, large radius, soft elevation */
 .giga-card {
-  background: rgb(22 22 22 / 0.8);
+  background: var(--color-secondary);
   border: 1px solid var(--color-line);
+  border-radius: 28px;
+  box-shadow: 0 1px 2px rgb(0 0 0 / 0.3), 0 2px 6px 2px rgb(0 0 0 / 0.15);
 }
 
 .giga-sub-card {
+  position: relative;
   background: var(--color-bg);
-  border-radius: 0.375rem;
+  border-radius: 16px;
   border: 1px solid var(--color-line);
+  transition: box-shadow 0.2s, border-color 0.2s, transform 0.2s, background-color 0.2s;
+}
+
+/* Hover "state layer" like Material cards */
+.giga-sub-card:hover {
+  background: color-mix(in srgb, var(--color-primary) 6%, var(--color-bg));
+  border-color: color-mix(in srgb, var(--color-primary) 45%, var(--color-line));
+  box-shadow: 0 1px 3px rgb(0 0 0 / 0.4), 0 4px 8px 3px rgb(0 0 0 / 0.2);
+  transform: translateY(-2px);
+}
+
+.giga-sub-card:active {
+  transform: translateY(0);
+}
+
+.giga-sub-card:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
 }
 
 .text-white {

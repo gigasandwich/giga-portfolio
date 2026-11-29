@@ -91,7 +91,7 @@ import { Viewport } from '../services/viewport';
                     class="giga-sub-card cursor-pointer p-4 h-full flex flex-col"
                   >
                     <header class="flex items-start gap-3">
-                      <div class="p-3 bg-primary/10 rounded-lg text-primary flex-none shrink-0">
+                      <div class="flex h-11 w-11 items-center justify-center bg-primary/15 rounded-full text-primary flex-none shrink-0">
                         <i class="fa-solid fa-folder-open"></i>
                       </div>
                       <div class="flex-1 min-w-0">
@@ -133,7 +133,7 @@ import { Viewport } from '../services/viewport';
                             [href]="proj.demo"
                             target="_blank"
                             rel="noreferrer"
-                            class="px-3 py-1.5 rounded-md bg-primary text-black text-sm font-medium"
+                            class="px-4 py-1.5 rounded-full bg-primary text-[#04120c] text-sm font-medium no-underline transition-shadow hover:shadow-md"
                             >Demo</a
                           >
                         }
@@ -143,7 +143,7 @@ import { Viewport } from '../services/viewport';
                             [href]="proj.repo"
                             target="_blank"
                             rel="noreferrer"
-                            class="px-3 py-1.5 rounded-md border border-white/10 text-white/90 text-sm"
+                            class="px-4 py-1.5 rounded-full border border-line text-primary text-sm font-medium no-underline transition-colors hover:bg-primary/10"
                             >Repo</a
                           >
                         }

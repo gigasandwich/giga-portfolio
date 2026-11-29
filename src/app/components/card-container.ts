@@ -4,7 +4,7 @@ import { CloseButton } from './close-button';
 import { createSwipe } from './swipe';
 
 const NAV_BUTTON =
-  'flex h-12 w-12 items-center justify-center rounded-full bg-secondary border border-line text-ink shadow-md hover:bg-tertiary active:scale-95 transition-all duration-200 group/btn cursor-pointer';
+  'flex h-12 w-12 items-center justify-center rounded-full bg-tertiary border border-line text-ink-2 shadow-[0_1px_3px_rgb(0_0_0/0.4),0_4px_8px_3px_rgb(0_0_0/0.2)] hover:text-primary hover:border-primary/50 hover:shadow-[0_2px_6px_rgb(0_0_0/0.4),0_8px_12px_6px_rgb(0_0_0/0.2)] hover:scale-105 active:scale-95 focus-visible:outline-2 focus-visible:outline-primary focus-visible:outline-offset-2 transition-all duration-200 group/btn cursor-pointer';
 
 @Component({
   selector: 'app-card-container',
@@ -45,7 +45,7 @@ const NAV_BUTTON =
           class="absolute left-0 right-0 bottom-0 h-[120px] flex items-end cursor-pointer z-20 pointer-events-auto"
         >
           <div
-            class="absolute left-0 right-0 bottom-0 h-[120px] rounded-b-3xl bg-gradient-to-t from-black/95 via-black/70 to-transparent"
+            class="absolute left-0 right-0 bottom-0 h-[120px] rounded-b-[28px] bg-gradient-to-t from-secondary via-secondary/80 to-transparent"
           ></div>
           <div class="relative right-2 bottom-2 z-30 w-full flex items-end justify-end pb-4 pr-6">
             <span class="text-white text-sm font-medium drop-shadow-lg">Read more</span>
@@ -56,12 +56,12 @@ const NAV_BUTTON =
       <!-- Navigation buttons: positioned outside/overlapping -->
       <div class="absolute top-1/2 -translate-y-1/2 -left-4 lg:-left-6 z-50">
         <button type="button" (click)="prev.emit()" aria-label="Previous" [class]="navButton">
-          <i class="fa-solid fa-chevron-left text-xl group-hover:-translate-x-1 transition-transform"></i>
+          <i class="fa-solid fa-chevron-left text-lg group-hover/btn:-translate-x-0.5 transition-transform"></i>
         </button>
       </div>
       <div class="absolute top-1/2 -translate-y-1/2 -right-4 lg:-right-6 z-50">
         <button type="button" (click)="next.emit()" aria-label="Next" [class]="navButton">
-          <i class="fa-solid fa-chevron-right text-xl group-hover:translate-x-1 transition-transform"></i>
+          <i class="fa-solid fa-chevron-right text-lg group-hover/btn:translate-x-0.5 transition-transform"></i>
         </button>
       </div>
 
@@ -108,7 +108,7 @@ export class CardContainer {
 
   protected readonly cardClasses = computed(
     () =>
-      'relative group/container p-6 lg:p-8 pb-0 giga-card w-full backdrop-blur-xl rounded-3xl shadow-2xl flex flex-col overflow-hidden ' +
+      'relative group/container p-6 lg:p-8 pb-0 giga-card w-full flex flex-col overflow-hidden ' +
       this.cardClass(),
   );
 

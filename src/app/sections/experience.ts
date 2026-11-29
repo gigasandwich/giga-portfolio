@@ -60,7 +60,7 @@ function defaultIndex(items: ExperienceType[]): number {
             (next)="next()"
             cardClass="min-h-[500px] max-h-[500px] lg:min-h-[700px] lg:max-h-[700px]"
           >
-            <div class="flex justify-between items-start mb-8">
+            <div class="flex justify-between items-start mb-6 pb-6 border-b border-line">
               <div class="px-2 md:px-8">
                 <h2 class="text-white mb-2 tracking-tight">{{ current().title }}</h2>
                 @if (current().meta) {
