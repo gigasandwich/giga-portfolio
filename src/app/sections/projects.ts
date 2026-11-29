@@ -127,6 +127,14 @@ import { Viewport } from '../services/viewport';
                       </div>
 
                       <div class="flex items-center gap-2">
+                        @if (proj.experience) {
+                          <a
+                            (click)="$event.stopPropagation()"
+                            [href]="proj.experience"
+                            class="px-4 py-1.5 rounded-full border border-line text-primary text-sm font-medium no-underline transition-colors hover:bg-primary/10"
+                            >Experience</a
+                          >
+                        }
                         @if (proj.demo) {
                           <a
                             (click)="$event.stopPropagation()"
@@ -229,6 +237,14 @@ import { Viewport } from '../services/viewport';
                   </button>
 
                   <div class="ml-auto flex items-center gap-2">
+                    @if (project.experience) {
+                      <a
+                        [href]="project.experience"
+                        (click)="selected.set(null)"
+                        class="rounded-full px-5 py-2.5 text-sm font-medium text-primary no-underline transition-colors hover:bg-primary/10"
+                        >Experience</a
+                      >
+                    }
                     @if (project.repo) {
                       <a
                         [href]="project.repo"

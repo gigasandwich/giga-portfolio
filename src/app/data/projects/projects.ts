@@ -7,11 +7,22 @@ export type ProjectType = {
   demo?: string;
   repo?: string;
   date?: Date; // Initial release date
+  experience?: string; // Link to the matching experience entry
 };
 
 const githubUserLink = "https://github.com/gigasandwich";
 
 const projects: ProjectType[] = [
+  {
+    title: "VITA internal app",
+    languages: ["C#", "TypeScript"],
+    stack: ["ASP.NET", "Next.js", "LangChain JS", "Vertex AI", "PostgreSQL", "Sage 100"],
+    themes: ["Professional", "AI", "ERP"],
+    description:
+      "Internal app digitizing handwritten notebooks and syncing with Sage 100. Built during my internship.",
+    experience: "#experience",
+    date: new Date("2026-08-03"),
+  },
   {
     title: "Study roadmap",
     languages: ["TypeScript"],
@@ -19,7 +30,7 @@ const projects: ProjectType[] = [
       "Next.js", "React", "Tailwind", "Reactflow",
       "Github API", "Google sheets API", "Google Auth", "Github Auth",
     ],
-    themes: ["Study", "Job", "Roadmap", "Node", "Graph"],
+    themes: ["Hobby", "Study", "Job", "Roadmap", "Node", "Graph"],
     description:
       "Webapp roadmap for students' orientation post high-school.",
     repo: `${githubUserLink}/giga-roadmap`,
@@ -30,7 +41,7 @@ const projects: ProjectType[] = [
     title: "Portfolio",
     languages: ["TypeScript"],
     stack: ["Angular", "AnalogJS", "Tailwind"],
-    themes: ["Frontend", "Portfolio"],
+    themes: ["Hobby", "Frontend", "Portfolio"],
     description:
       "",
     repo: `${githubUserLink}/giga-portfolio`,
@@ -41,7 +52,7 @@ const projects: ProjectType[] = [
     title: "Env variables utility",
     languages: ["C++"],
     stack: [],
-    themes: ["OS"],
+    themes: ["Hobby", "OS"],
     description:
       "Program to easily modify Environment variables. GUI will be included in the future. Currently supports Windows only.",
     repo: `${githubUserLink}/giga-env`,
@@ -51,7 +62,7 @@ const projects: ProjectType[] = [
     title: "Http Server",
     languages: ["Java"],
     stack: [],
-    themes: ["http", "Socket"],
+    themes: ["Hobby", "http", "Socket"],
     description:
       "Own http server from scratch. Using server socket and client socket (with multithreading) to handle http requests and responses.",
     repo: `${githubUserLink}/giga-http-server`,
@@ -61,7 +72,7 @@ const projects: ProjectType[] = [
     title: "Spring like framework",
     languages: ["Java"],
     stack: [],
-    themes: ["Spring"],
+    themes: ["Hobby", "Spring"],
     description:
       "A framework that aims to copy the same functionalities of Spring MVC.",
     repo: `${githubUserLink}/gigaspring`,
@@ -72,7 +83,7 @@ const projects: ProjectType[] = [
     title: "LeetCode PDF Export",
     languages: ["Python"],
     stack: ["fpdf"],
-    themes: ["Export", "GraphQL"],
+    themes: ["Hobby", "Export", "GraphQL"],
     description:
       "A small service that queries LeetCode problems data via GraphQL and generates PDF from the fetched data.",
     repo: `${githubUserLink}/giga-leetcode-questions`,
@@ -83,7 +94,7 @@ const projects: ProjectType[] = [
     title: "Madagascar House Price Predictor",
     languages: ["Python"],
     stack: ["Pandas"],
-    themes: ["AI", "Prediction", "Research"],
+    themes: ["Hobby", "AI", "Prediction", "Research"],
     description:
       "A research project training a regression model on locally-sourced housing and terrain data (Madagascar).",
     repo: `${githubUserLink}/giga-house-price-predictor`,
