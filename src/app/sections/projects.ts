@@ -40,6 +40,22 @@ import { Viewport } from '../services/viewport';
           </div>
 
           <div>
+            <h3 class="text-white mb-2">Stack</h3>
+            <div class="flex flex-wrap gap-2 max-w-full py-2">
+              @for (s of stack; track s) {
+                <div class="relative">
+                  <app-backgroundless-button
+                    [content]="s"
+                    [active]="stackFilter().includes(s)"
+                    (click)="toggle(stackFilter, s)"
+                  />
+                  <span [class]="badgeClass">{{ stackCount(s) }}</span>
+                </div>
+              }
+            </div>
+          </div>
+
+          <div>
             <h3 class="text-white mb-2">Themes</h3>
             <div class="flex flex-wrap gap-2 max-w-full py-2">
               @for (t of themes; track t) {
@@ -62,7 +78,7 @@ import { Viewport } from '../services/viewport';
 
         <div class="col-span-1 lg:col-span-2">
           <app-card-container
-            [contentKey]="languageFilter().join(',') + '-' + themeFilter().join(',') + '-' + pageIndex()"
+            [contentKey]="languageFilter().join(',') + '-' + stackFilter().join(',') + '-' + themeFilter().join(',') + '-' + pageIndex()"
             (prev)="prev()"
             (next)="next()"
             cardClass="min-h-[600px] max-h-[600px] lg:min-h-[850px] lg:max-h-[850px]"
@@ -185,6 +201,9 @@ import { Viewport } from '../services/viewport';
                     @for (l of project.languages; track l) {
                       <span class="rounded-lg border border-line px-3 py-1 text-sm text-ink-2">{{ l }}</span>
                     }
+                    @for (s of project.stack; track s) {
+                      <span class="rounded-lg border border-line px-3 py-1 text-sm text-ink-2">{{ s }}</span>
+                    }
                     @for (t of project.themes; track t) {
                       <span class="rounded-lg border border-line px-3 py-1 text-sm text-ink-2">{{ t }}</span>
                     }
@@ -246,9 +265,11 @@ export class Projects {
     'absolute -top-2 -right-2 z-10 h-6 min-w-6 flex items-center justify-center text-[11px] px-0.5 py-0.5 rounded-full bg-white/90 text-black font-bold';
 
   protected readonly languages = [...new Set(this.data.flatMap((p) => p.languages))];
+  protected readonly stack = [...new Set(this.data.flatMap((p) => p.stack))];
   protected readonly themes = [...new Set(this.data.flatMap((p) => p.themes))];
 
   protected readonly languageFilter = signal<string[]>([]);
+  protected readonly stackFilter = signal<string[]>([]);
   protected readonly themeFilter = signal<string[]>([]);
   protected readonly pageIndex = signal(0);
   protected readonly selected = signal<ProjectType | null>(null);
@@ -265,9 +286,11 @@ export class Projects {
   protected readonly filtered = computed(() =>
     this.data.filter((p) => {
       const langs = this.languageFilter();
+      const stack = this.stackFilter();
       const themes = this.themeFilter();
       // A project matches if it has at least one selected language and one selected theme (when set)
       if (langs.length > 0 && !langs.some((l) => p.languages.includes(l))) return false;
+      if (stack.length > 0 && !stack.some((x) => p.stack.includes(x))) return false;
       if (themes.length > 0 && !themes.some((t) => p.themes.includes(t))) return false;
       return true;
     }),
@@ -290,6 +313,10 @@ export class Projects {
     return this.data.filter((p) => p.languages.includes(lang)).length;
   }
 
+  protected stackCount(item: string) {
+    return this.data.filter((p) => p.stack.includes(item)).length;
+  }
+
   protected themeCount(theme: string) {
     return this.data.filter((p) => p.themes.includes(theme)).length;
   }
@@ -301,6 +328,7 @@ export class Projects {
 
   protected resetFilters() {
     this.languageFilter.set([]);
+    this.stackFilter.set([]);
     this.themeFilter.set([]);
     this.pageIndex.set(0);
   }

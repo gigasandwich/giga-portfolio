@@ -1,6 +1,7 @@
 export type ProjectType = {
   title: string;
   languages: string[];
+  stack: string[]; // Frameworks, libraries, APIs
   themes: string[]; // Business domain / short topic
   description: string;
   demo?: string;
@@ -13,10 +14,11 @@ const githubUserLink = "https://github.com/gigasandwich";
 const projects: ProjectType[] = [
   {
     title: "Study roadmap",
-    languages: [
-        "Github API", "Google sheets API", "Google Auth", "Github Auth", 
-        "Reactflow", "TypeScript", "Next.js", "React", "Tailwind",
-      ],
+    languages: ["TypeScript"],
+    stack: [
+      "Next.js", "React", "Tailwind", "Reactflow",
+      "Github API", "Google sheets API", "Google Auth", "Github Auth",
+    ],
     themes: ["Study", "Job", "Roadmap", "Node", "Graph"],
     description:
       "Webapp roadmap for students' orientation post high-school.",
@@ -26,7 +28,8 @@ const projects: ProjectType[] = [
   },
   {
     title: "Portfolio",
-    languages: ["TypeScript", "Angular", "AnalogJS", "Tailwind"],
+    languages: ["TypeScript"],
+    stack: ["Angular", "AnalogJS", "Tailwind"],
     themes: ["Frontend", "Portfolio"],
     description:
       "",
@@ -37,6 +40,7 @@ const projects: ProjectType[] = [
   {
     title: "Env variables utility",
     languages: ["C++"],
+    stack: [],
     themes: ["OS"],
     description:
       "Program to easily modify Environment variables. GUI will be included in the future. Currently supports Windows only.",
@@ -46,6 +50,7 @@ const projects: ProjectType[] = [
   {
     title: "Http Server",
     languages: ["Java"],
+    stack: [],
     themes: ["http", "Socket"],
     description:
       "Own http server from scratch. Using server socket and client socket (with multithreading) to handle http requests and responses.",
@@ -55,6 +60,7 @@ const projects: ProjectType[] = [
   {
     title: "Spring like framework",
     languages: ["Java"],
+    stack: [],
     themes: ["Spring"],
     description:
       "A framework that aims to copy the same functionalities of Spring MVC.",
@@ -64,7 +70,8 @@ const projects: ProjectType[] = [
   },
   {
     title: "LeetCode PDF Export",
-    languages: ["Python", "fpdf"],
+    languages: ["Python"],
+    stack: ["fpdf"],
     themes: ["Export", "GraphQL"],
     description:
       "A small service that queries LeetCode problems data via GraphQL and generates PDF from the fetched data.",
@@ -74,7 +81,8 @@ const projects: ProjectType[] = [
   },
   {
     title: "Madagascar House Price Predictor",
-    languages: ["Python", "Pandas"],
+    languages: ["Python"],
+    stack: ["Pandas"],
     themes: ["AI", "Prediction", "Research"],
     description:
       "A research project training a regression model on locally-sourced housing and terrain data (Madagascar).",
