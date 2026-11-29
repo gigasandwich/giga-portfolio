@@ -5,6 +5,7 @@ import GDGAntananarivo from './gdg-antananarivo';
 import HIUStaff from './hiu-staff';
 import Indabax from './indabax';
 import Okizeme from './okizeme';
+import Vita from './vita';
 import TeamLead from './team-lead';
 
 export type { ExperienceType } from './experience.types';
@@ -33,6 +34,7 @@ experienceData.push({
 
 experienceData.push(TeamLead);
 experienceData.push(Hackathon);
+experienceData.push(Vita);
 experienceData.push(Okizeme);
 experienceData.push(HIUStaff);
 experienceData.push(Indabax);
