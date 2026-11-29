@@ -100,6 +100,12 @@ button {
   to { opacity: 1; transform: translateY(0); }
 }
 
+@keyframes sheet-in {
+  from { transform: translateY(100%); }
+  to { transform: translateY(0); }
+}
+
+.animate-sheet-in { animation: sheet-in 0.3s cubic-bezier(0.2, 0, 0, 1); }
 .animate-card-in { animation: card-in 0.3s ease-out; }
 .animate-fade-in { animation: fade-in 0.25s ease-out; }
 .animate-modal-in { animation: modal-in 0.25s ease-out; }

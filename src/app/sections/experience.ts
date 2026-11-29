@@ -2,7 +2,6 @@ import { NgComponentOutlet } from '@angular/common';
 import { Component, computed, signal } from '@angular/core';
 import { BorderedIcon } from '../components/bordered-icon';
 import { CardContainer } from '../components/card-container';
-import { CloseButton } from '../components/close-button';
 import { VerticalTimeline } from '../components/vertical-timeline';
 import experienceData, { ExperienceType } from '../data/experience/experience';
 
@@ -21,7 +20,7 @@ function defaultIndex(items: ExperienceType[]): number {
 
 @Component({
   selector: 'app-experience',
-  imports: [NgComponentOutlet, VerticalTimeline, CardContainer, CloseButton, BorderedIcon],
+  imports: [NgComponentOutlet, VerticalTimeline, CardContainer, BorderedIcon],
   host: { class: 'block' },
   template: `
     <div class="relative z-10 px-4 py-3 lg:py-15 lg:px-0">
@@ -80,34 +79,48 @@ function defaultIndex(items: ExperienceType[]): number {
       </div>
     </div>
 
-    <!-- Mobile modal -->
+    <!-- Mobile bottom sheet: drag the handle down (or tap outside) to close -->
     @if (isModalOpen()) {
-      <div
-        class="fixed inset-0 z-[100] flex items-center justify-center px-4 bg-black/90 backdrop-blur-md lg:hidden"
-        (click)="isModalOpen.set(false)"
-      >
-        <div class="relative w-full max-h-[60vh] h-[60vh] mx-auto overflow-visible" (click)="$event.stopPropagation()">
-          <app-card-container
-            [contentKey]="'' + index()"
-            (prev)="prev()"
-            (next)="next()"
-            [allowOverflow]="true"
-            cardClass="h-full min-h-[60vh] max-h-[60vh] !bg-[#161616]"
+      <div class="fixed inset-0 z-[100] lg:hidden">
+        <div class="absolute inset-0 bg-black/60 animate-fade-in" (click)="closeSheet()"></div>
+        <div
+          role="dialog"
+          aria-modal="true"
+          class="animate-sheet-in absolute inset-x-0 bottom-0 flex max-h-[85vh] flex-col rounded-t-[28px] bg-secondary shadow-[0_-8px_32px_rgba(0,0,0,0.5)]"
+          [style.transform]="'translateY(' + dragY() + 'px)'"
+          [style.transition]="dragging() ? 'none' : 'transform 0.2s ease-out'"
+        >
+          <div
+            class="flex shrink-0 cursor-grab touch-none justify-center py-4"
+            (pointerdown)="dragStart($event)"
+            (pointermove)="dragMove($event)"
+            (pointerup)="dragEnd()"
+            (pointercancel)="dragEnd()"
           >
-            <div class="mt-4 h-full overflow-y-auto pr-6">
-              <div class="mb-6 pr-8">
-                <h2 class="font-bold text-white mb-1 leading-tight">{{ current().title }}</h2>
-                @if (current().meta) {
-                  <h3 class="text-primary font-medium uppercase">{{ current().meta }}</h3>
-                }
-              </div>
+            <div class="h-1 w-10 rounded-full bg-white/30"></div>
+          </div>
 
-              <div class="text-white/80 text-base leading-relaxed space-y-4 normal-case pr-2">
-                <ng-container *ngComponentOutlet="current().description" />
-              </div>
-            </div>
-          </app-card-container>
-          <app-close-button (closed)="isModalOpen.set(false)" />
+          <!-- Header stays visible; only the description scrolls -->
+          <div class="shrink-0 px-6 pb-4">
+            <h2 class="text-white mb-1 leading-tight">{{ current().title }}</h2>
+            @if (current().meta) {
+              <h3 class="text-primary font-medium">{{ current().meta }}</h3>
+            }
+          </div>
+
+          <div class="min-h-0 flex-1 overflow-y-auto border-t border-line px-6 py-4 text-white/80 leading-relaxed space-y-4">
+            <ng-container *ngComponentOutlet="current().description" />
+          </div>
+
+          <!-- Prev/next pinned at the bottom, within thumb reach -->
+          <div class="flex shrink-0 items-center justify-between border-t border-line px-6 py-3 pb-[max(0.75rem,env(safe-area-inset-bottom))]">
+            <button type="button" (click)="prev()" aria-label="Previous" class="flex h-12 w-12 items-center justify-center rounded-full bg-tertiary text-ink active:scale-95">
+              <i class="fa-solid fa-chevron-left"></i>
+            </button>
+            <button type="button" (click)="next()" aria-label="Next" class="flex h-12 w-12 items-center justify-center rounded-full bg-tertiary text-ink active:scale-95">
+              <i class="fa-solid fa-chevron-right"></i>
+            </button>
+          </div>
         </div>
       </div>
     }
@@ -125,6 +138,33 @@ export class Experience {
   protected readonly index = signal(defaultIndex(this.data()));
   protected readonly isModalOpen = signal(false);
   protected readonly current = computed(() => this.data()[this.index()] ?? this.data()[0]);
+
+  // Bottom sheet drag-to-dismiss
+  protected readonly dragY = signal(0);
+  protected readonly dragging = signal(false);
+  private startY = 0;
+
+  protected dragStart(e: PointerEvent) {
+    (e.currentTarget as HTMLElement).setPointerCapture(e.pointerId);
+    this.startY = e.clientY;
+    this.dragging.set(true);
+  }
+
+  protected dragMove(e: PointerEvent) {
+    if (this.dragging()) this.dragY.set(Math.max(0, e.clientY - this.startY));
+  }
+
+  protected dragEnd() {
+    if (!this.dragging()) return;
+    this.dragging.set(false);
+    if (this.dragY() > 100) this.closeSheet();
+    else this.dragY.set(0);
+  }
+
+  protected closeSheet() {
+    this.isModalOpen.set(false);
+    this.dragY.set(0);
+  }
 
   protected setFilter(f: ExperienceFilter) {
     this.filter.set(f);
