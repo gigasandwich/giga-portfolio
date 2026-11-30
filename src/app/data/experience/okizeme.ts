@@ -29,9 +29,8 @@ const founders: Person[] = [
             inconsistent values.
           </li>
           <li>
-            Helped keep site content accurate through Tekken 8 <strong>Season 2 &rarr; Season 3</strong>
-            (<strong class="text-primary">3</strong> new characters and lots of gameplay changes), by updating the affected data after
-            each patch.
+            Contributed UX feedback and proposals on the site, some of which were adopted and others rejected,
+            helping refine how players browse and read frame data.
           </li>
         </ul>
       </div>
@@ -54,7 +53,7 @@ export class OkizemeDescription {
 }
 
 const Okizeme: ExperienceType = {
-  title: 'Contributor',
+  title: 'Associate Developer',
   category: 'experience',
   meta: 'okizeme.gg',
   default: true,
