@@ -52,7 +52,7 @@ import { ExperienceType } from '../data/experience/experience.types';
                 </time>
                 <h3
                   [class]="
-                    'font-bold leading-snug ' + (i === selected() ? 'text-white' : 'text-white/80 group-hover:text-white')
+                    'font-bold leading-snug !text-xl md:!text-2xl ' + (i === selected() ? 'text-white' : 'text-white/80 group-hover:text-white')
                   "
                 >
                   {{ item.title }}
