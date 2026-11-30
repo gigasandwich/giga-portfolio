@@ -29,8 +29,7 @@ const founders: Person[] = [
             inconsistent values.
           </li>
           <li>
-            Contributed UX feedback and proposals on the site, some of which were adopted and others rejected,
-            helping refine how players browse and read frame data.
+            Developed UX improvements on the site.
           </li>
         </ul>
       </div>
