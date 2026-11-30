@@ -10,13 +10,6 @@ import { WhatIDoType } from './what-i-do.types';
         applied at the first try, while always leaving room for measurable improvements.
       </p>
 
-      <figure class="border-l border-primary pl-5">
-        <blockquote class="text-xl md:text-2xl font-medium !text-ink !not-italic !border-0 !p-0 leading-snug">
-          “A module should be open for extension but closed for modification.”
-        </blockquote>
-        <figcaption class="label mt-3">Bertrand Meyer</figcaption>
-      </figure>
-
       <div class="grid grid-cols-1 md:grid-cols-2 gap-x-8">
         <div class="border-t border-line pt-4 pb-6">
           <h4 class="mb-2 text-ink">Refactoring</h4>

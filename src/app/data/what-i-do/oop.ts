@@ -21,10 +21,6 @@ const goodPractices: string[] = ['Step by step conception', 'SOLID principle', '
           </li>
         }
       </ul>
-
-      <blockquote class="text-xl md:text-2xl font-medium !text-ink !not-italic leading-snug">
-        Maintainable, easily upgradable architectures for your system.
-      </blockquote>
     </div>
   `,
 })
