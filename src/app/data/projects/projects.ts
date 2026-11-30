@@ -28,9 +28,9 @@ const projects: ProjectType[] = [
     languages: ["TypeScript"],
     stack: [
       "Next.js", "React", "Tailwind", "Reactflow",
-      "Github API", "Google sheets API", "Google Auth", "Github Auth",
+      "Github API", "Google Cloud",
     ],
-    themes: ["Hobby", "Study", "Job", "Roadmap", "Node", "Graph"],
+    themes: ["Hobby", "Education", "Graph"],
     description:
       "Webapp roadmap for students' orientation post high-school.",
     repo: `${githubUserLink}/giga-roadmap`,
@@ -41,7 +41,7 @@ const projects: ProjectType[] = [
     title: "Portfolio",
     languages: ["TypeScript"],
     stack: ["Angular", "AnalogJS", "Tailwind"],
-    themes: ["Hobby", "Frontend", "Portfolio"],
+    themes: ["Hobby", "Frontend"],
     description:
       "",
     repo: `${githubUserLink}/giga-portfolio`,
@@ -52,7 +52,7 @@ const projects: ProjectType[] = [
     title: "Env variables utility",
     languages: ["C++"],
     stack: [],
-    themes: ["Hobby", "OS"],
+    themes: ["Hobby", "DevTools"],
     description:
       "Program to easily modify Environment variables. GUI will be included in the future. Currently supports Windows only.",
     repo: `${githubUserLink}/giga-env`,
@@ -62,7 +62,7 @@ const projects: ProjectType[] = [
     title: "Http Server",
     languages: ["Java"],
     stack: [],
-    themes: ["Hobby", "http", "Socket"],
+    themes: ["Hobby", "Networking"],
     description:
       "Own http server from scratch. Using server socket and client socket (with multithreading) to handle http requests and responses.",
     repo: `${githubUserLink}/giga-http-server`,
@@ -72,7 +72,7 @@ const projects: ProjectType[] = [
     title: "Spring like framework",
     languages: ["Java"],
     stack: [],
-    themes: ["Hobby", "Spring"],
+    themes: ["Hobby", "Framework"],
     description:
       "A framework that aims to copy the same functionalities of Spring MVC.",
     repo: `${githubUserLink}/gigaspring`,
@@ -82,8 +82,8 @@ const projects: ProjectType[] = [
   {
     title: "LeetCode PDF Export",
     languages: ["Python"],
-    stack: ["fpdf"],
-    themes: ["Hobby", "Export", "GraphQL"],
+    stack: [],
+    themes: ["Hobby", "Algorithms"],
     description:
       "A small service that queries LeetCode problems data via GraphQL and generates PDF from the fetched data.",
     repo: `${githubUserLink}/giga-leetcode-questions`,
@@ -93,8 +93,8 @@ const projects: ProjectType[] = [
   {
     title: "Madagascar House Price Predictor",
     languages: ["Python"],
-    stack: ["Pandas"],
-    themes: ["Hobby", "AI", "Prediction", "Research"],
+    stack: [],
+    themes: ["Hobby", "AI", "ML"],
     description:
       "A research project training a regression model on locally-sourced housing and terrain data (Madagascar).",
     repo: `${githubUserLink}/giga-house-price-predictor`,
