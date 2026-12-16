@@ -234,3 +234,9 @@ button {
 
   body { @apply bg-bg text-ink; }
 }
+
+@media (prefers-reduced-motion: no-preference) {
+  .reveal-host > :not([data-revealed]) {
+    opacity: 0;
+  }
+}

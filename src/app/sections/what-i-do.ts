@@ -1,14 +1,15 @@
 import { NgComponentOutlet } from '@angular/common';
 import { Component, signal } from '@angular/core';
+import { Reveal } from '../components/reveal';
 import whatIDoData from '../data/what-i-do/what-i-do';
 
 /** Editorial index: numbered rows, one open at a time. */
 @Component({
   selector: 'app-what-i-do',
-  imports: [NgComponentOutlet],
+  imports: [NgComponentOutlet, Reveal],
   host: { class: 'block' },
   template: `
-    <ol class="reset-list mx-auto w-full px-6 py-4 md:px-12 md:py-8 lg:px-16 lg:py-10">
+    <ol appReveal class="reset-list mx-auto w-full px-6 py-4 md:px-12 md:py-8 lg:px-16 lg:py-10">
       @for (item of data; track item.title; let i = $index) {
         <li class="border-b border-line first:border-t">
           <h3 class="!text-[length:inherit] !leading-[inherit]">

@@ -1,10 +1,11 @@
 import { NgComponentOutlet } from '@angular/common';
 import { Component, input, output } from '@angular/core';
+import { Reveal } from './reveal';
 import { ExperienceType } from '../data/experience/experience.types';
 
 @Component({
   selector: 'app-vertical-timeline',
-  imports: [NgComponentOutlet],
+  imports: [NgComponentOutlet, Reveal],
   host: { class: 'block' },
   template: `
     <div class="relative">
@@ -12,7 +13,7 @@ import { ExperienceType } from '../data/experience/experience.types';
       <div class="absolute left-[15px] top-6 bottom-6 w-px bg-white/10 pointer-events-none"></div>
 
       <!-- pr-12 for the scrollbar -->
-      <div class="flex flex-col gap-10 lg:max-h-[720px] lg:overflow-y-auto lg:pr-12 thin-scrollbar">
+      <div appReveal class="flex flex-col gap-10 lg:max-h-[720px] lg:overflow-y-auto lg:pr-12 thin-scrollbar">
         @for (item of items(); track $index; let i = $index) {
           @if (i === 0) {
             <!-- First item: non-clickable -->

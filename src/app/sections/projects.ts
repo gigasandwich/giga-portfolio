@@ -2,13 +2,14 @@ import { Component, computed, inject, signal, WritableSignal } from '@angular/co
 import { BackgroundlessButton } from '../components/backgroundless-button';
 import { CardContainer } from '../components/card-container';
 import { CardlikeButton } from '../components/cardlike-button';
+import { Reveal } from '../components/reveal';
 import { Title } from '../components/title';
 import projectsData, { ProjectType } from '../data/projects/projects';
 import { Viewport } from '../services/viewport';
 
 @Component({
   selector: 'app-projects',
-  imports: [Title, BackgroundlessButton, CardContainer, CardlikeButton],
+  imports: [Reveal, Title, BackgroundlessButton, CardContainer, CardlikeButton],
   host: { class: 'block', '(window:keydown.escape)': 'selected.set(null)' },
   template: `
     @if (filtered().length === 0) {
@@ -84,7 +85,7 @@ import { Viewport } from '../services/viewport';
             cardClass="min-h-[700px] max-h-[700px] lg:min-h-[850px] lg:max-h-[850px]"
           >
             <div class="max-w-4xl mx-auto w-full pb-12">
-              <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-2 gap-4">
+              <div appReveal class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-2 gap-4">
                 @for (proj of currentPage(); track proj.title) {
                   <article
                     (click)="selected.set(proj)"
