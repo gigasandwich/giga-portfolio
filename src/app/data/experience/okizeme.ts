@@ -16,7 +16,7 @@ const founders: Person[] = [
       <div>
         <h3 class="text-white/90 mb-1">Responsibility</h3>
         <p class="text-white">
-          Contributing to <a href="https://okizeme.gg">okizeme.gg</a> through assigned data tasks.
+          Contributing to <a href="https://okizeme.gg" target="_blank" rel="noopener">okizeme.gg</a> through assigned data tasks.
         </p>
       </div>
 

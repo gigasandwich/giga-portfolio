@@ -102,6 +102,8 @@ export class InfoWithIcon {
           @for (s of d.contacts.socials; track s.url) {
             <a
               [href]="s.url"
+              [attr.target]="s.url.startsWith('mailto:') ? null : '_blank'"
+              [attr.rel]="s.url.startsWith('mailto:') ? null : 'noopener noreferrer'"
               [attr.aria-label]="s.name"
               class="text-white/60 hover:text-primary transition-all duration-300 transform hover:scale-110"
             >
