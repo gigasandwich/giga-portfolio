@@ -10,7 +10,7 @@ import { ExperienceType } from './experience.types';
         <p class="text-white/80">
           Active member of <a href="https://gdg.community.dev/gdg-antananarivo" target="_blank" rel="noopener" class="underline">GDG Antananarivo</a>,
           the local Google Developer Group community.
-          <a href="https://me.developers.google.com/u/110788304586787581994" target="_blank" rel="noopener" class="underline">My Google Developer profile</a>
+          <a href="https://g.dev/gigasandwich" target="_blank" rel="noopener" class="underline">My Google Developer profile</a>
         </p>
       </div>
 
