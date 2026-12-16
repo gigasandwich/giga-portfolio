@@ -37,7 +37,7 @@ export class AgenticAiDescription {
 }
 
 const agenticAi: WhatIDoType = {
-  title: 'Agentic AI with Vertex AI, Google AI SDK & LangChain',
+  title: 'Agentic AI',
   icon: 'fa-robot',
   description: AgenticAiDescription,
 };

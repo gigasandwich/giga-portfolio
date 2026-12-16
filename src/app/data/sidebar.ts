@@ -38,7 +38,7 @@ const sidebarData: SidebarData = {
       { name: 'GitHub', url: 'https://github.com/gigasandwich', icon: 'fa-brands fa-github' },
       { name: 'LinkedIn', url: 'https://www.linkedin.com/in/yvan-noah-3450543aa/', icon: 'fa-brands fa-linkedin' },
       { name: 'Email', url: 'mailto:yvannandy@gmail.com', icon: 'fa-solid fa-envelope' },
-      { name: 'Reddit', url: 'https://reddit.com/user/_giga_sss_', icon: 'fa-brands fa-reddit' },
+      // { name: 'Reddit', url: 'https://reddit.com/user/_giga_sss_', icon: 'fa-brands fa-reddit' },
       { name: 'Google Developer', url: 'https://me.developers.google.com/u/110788304586787581994', icon: 'fa-brands fa-google' },
     ],
   },
