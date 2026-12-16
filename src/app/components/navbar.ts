@@ -1,5 +1,4 @@
 import { afterNextRender, Component, DestroyRef, ElementRef, inject, output, signal, viewChild } from '@angular/core';
-import { Viewport } from '../services/viewport';
 
 const NAV_LINKS = [
   { name: 'What I do', href: '#what-i-do' },
@@ -18,23 +17,18 @@ const ROOT_MARGIN = '-40% 0px -40% 0px';
   template: `
     <div
       #nav
-      [class]="
-        (isWide() ? 'lg:sticky top-6' : 'fixed top-1') +
-        ' z-50 flex justify-center w-full font-manrope px-4 left-0'
-      "
+      class="fixed top-1 min-[1300px]:sticky min-[1300px]:top-6 z-50 flex justify-center w-full font-manrope px-4 left-0"
     >
       <div class="w-full max-w-lg flex items-center gap-3">
         <!-- Mobile toggle button inside navbar -->
-        @if (!isWide()) {
-          <button
-            type="button"
-            (click)="menuClick.emit()"
-            class="h-10 w-10 bg-bg border border-line rounded-full text-white flex-none flex items-center justify-center"
-            aria-label="Toggle menu"
-          >
-            <i class="fa-solid fa-id-card text-lg"></i>
-          </button>
-        }
+        <button
+          type="button"
+          (click)="menuClick.emit()"
+          class="h-10 w-10 bg-bg border border-line rounded-full text-white flex-none flex items-center justify-center min-[1300px]:hidden"
+          aria-label="Toggle menu"
+        >
+          <i class="fa-solid fa-id-card text-lg"></i>
+        </button>
 
         <nav class="flex-1 backdrop-blur-md bg-bg/70 border border-line rounded-full p-1">
           <ul class="reset-list flex items-center justify-between gap-1">
@@ -70,7 +64,6 @@ export class Navbar {
   readonly menuClick = output<void>();
 
   protected readonly links = NAV_LINKS;
-  protected readonly isWide = inject(Viewport).isWide;
   protected readonly activeSection = signal('');
 
   private readonly nav = viewChild.required<ElementRef<HTMLElement>>('nav');

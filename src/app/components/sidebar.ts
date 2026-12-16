@@ -1,6 +1,5 @@
-import { Component, inject, input, model } from '@angular/core';
+import { Component, input, model } from '@angular/core';
 import sidebarData from '../data/sidebar';
-import { Viewport } from '../services/viewport';
 import { createSwipe } from './swipe';
 
 @Component({
@@ -34,11 +33,7 @@ export class InfoWithIcon {
       <button
         type="button"
         (click)="isOpen.set(false)"
-        [class]="
-          isWide()
-            ? 'hidden'
-            : 'absolute top-2 left-4 z-[60] h-10 w-10 bg-neutral-bg/70 text-white/80 flex items-center justify-center'
-        "
+        class="absolute top-2 left-4 z-[60] h-10 w-10 bg-neutral-bg/70 text-white/80 flex items-center justify-center min-[1300px]:hidden"
         aria-label="Close menu"
       >
         <i class="fa-solid fa-xmark text-lg"></i>
@@ -115,8 +110,8 @@ export class InfoWithIcon {
     </aside>
 
     <!-- Backdrop for mobile to close the menu when clicking outside -->
-    @if (isOpen() && !isWide()) {
-      <div class="fixed inset-0 bg-black/50 backdrop-blur-sm z-[50] animate-fade-in" (click)="isOpen.set(false)"></div>
+    @if (isOpen()) {
+      <div class="fixed inset-0 bg-black/50 backdrop-blur-sm z-[50] animate-fade-in min-[1300px]:hidden" (click)="isOpen.set(false)"></div>
     }
   `,
 })
@@ -125,7 +120,6 @@ export class Sidebar {
 
   protected readonly d = sidebarData;
   protected readonly email = sidebarData.contacts.email.replace('mailto:', '');
-  protected readonly isWide = inject(Viewport).isWide;
 
   // Swipe left to close
   protected readonly swipe = createSwipe(
@@ -136,9 +130,10 @@ export class Sidebar {
 
   protected asideClasses() {
     const base = 'p-6 flex flex-col justify-between max-h-screen overflow-y-auto transition-transform duration-300 ease-out ';
-    if (this.isWide()) return base + 'static z-[55] w-72 h-screen border-r border-white/5 shadow-2xl';
+    const wide = 'min-[1300px]:static min-[1300px]:w-72 min-[1300px]:h-screen min-[1300px]:border-r min-[1300px]:border-white/5 min-[1300px]:shadow-2xl min-[1300px]:translate-x-0 min-[1300px]:touch-auto ';
     return (
       base +
+      wide +
       'fixed inset-y-0 left-0 z-[55] w-[85%] sm:w-72 touch-pan-y ' +
       (this.isOpen() ? 'translate-x-0' : '-translate-x-full')
     );

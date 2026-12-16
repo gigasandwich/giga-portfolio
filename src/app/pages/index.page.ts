@@ -11,7 +11,7 @@ import { Viewport } from '../services/viewport';
   selector: 'app-home',
   imports: [Sidebar, Navbar, ParallaxedSection, WhatIDo, Experience, Projects],
   template: `
-    <div [class]="'flex ' + (isWide() ? 'flex-row' : 'flex-col') + ' min-h-screen bg-neutral-bg'">
+    <div class="flex flex-col min-[1300px]:flex-row min-h-screen bg-neutral-bg">
       <!--
         Sidebar:
         - Mobile: toggleable overlay
